@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0">
+
+<title>Telegram 2 Player Game</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+
+body{
+    margin:0;
+    background:#0f172a;
+    color:white;
+    font-family:Arial;
+    text-align:center;
+}
+
+h1{
+    margin-top:20px;
+}
+
+#timer{
+    font-size:40px;
+    margin-top:20px;
+    color:#facc15;
+}
+
+#gameArea{
+    display:flex;
+    justify-content:space-around;
+    margin-top:40px;
+    flex-wrap:wrap;
+}
+
+.player{
+    width:300px;
+    background:#1e293b;
+    padding:20px;
+    border-radius:20px;
+    margin:10px;
+}
+
+.score{
+    font-size:60px;
+    margin:20px 0;
+    color:#22c55e;
+}
+
+.tapBtn{
+    width:160px;
+    height:160px;
+    border:none;
+    border-radius:50%;
+    background:#ef4444;
+    color:white;
+    font-size:30px;
+    cursor:pointer;
+    transition:0.1s;
+}
+
+.tapBtn:active{
+    transform:scale(0.92);
+}
+
+#winner{
+    margin-top:40px;
+    font-size:45px;
+    color:gold;
+}
+
+#restartBtn{
+    margin-top:20px;
+    padding:12px 25px;
+    font-size:22px;
+    border:none;
+    border-radius:10px;
+    background:#22c55e;
+    color:white;
+    cursor:pointer;
+    display:none;
+}
+
+</style>
+</head>
+<body>
+
+<h1>⚔️ Telegram Multiplayer Battle</h1>
+
+<div id="timer">30</div>
+
+<div id="gameArea">
+
+<div class="player">
+
+<h2>Player 1</h2>
+
+<div class="score"
+id="score1">
+0
+</div>
+
+<button class="tapBtn"
+onclick="tapPlayer(1)">
+TAP
+</button>
+
+</div>
+
+<div class="player">
+
+<h2>Player 2</h2>
+
+<div class="score"
+id="score2">
+0
+</div>
+
+<button class="tapBtn"
+onclick="tapPlayer(2)">
+TAP
+</button>
+
+</div>
+
+</div>
+
+<div id="winner"></div>
+
+<button id="restartBtn"
+onclick="restartGame()">
+Restart Game
+</button>
+
+<script>
+
+Telegram.WebApp.ready();
+
+let score1 = 0;
+let score2 = 0;
+
+let timeLeft = 30;
+
+let gameRunning = true;
+
+const timerText =
+document.getElementById("timer");
+
+function tapPlayer(player){
+
+    if(!gameRunning) return;
+
+    if(player === 1){
+
+        score1++;
+
+        document.getElementById(
+            "score1"
+        ).innerHTML = score1;
+
+    }else{
+
+        score2++;
+
+        document.getElementById(
+            "score2"
+        ).innerHTML = score2;
+    }
+}
+
+let timer = setInterval(updateTimer,1000);
+
+function updateTimer(){
+
+    if(!gameRunning) return;
+
+    timeLeft--;
+
+    timerText.innerHTML = timeLeft;
+
+    if(timeLeft <= 0){
+
+        endGame();
+    }
+}
+
+function endGame(){
+
+    gameRunning = false;
+
+    clearInterval(timer);
+
+    let text = "";
+
+    if(score1 > score2){
+
+        text =
+        "🏆 Player 1 Wins";
+
+    }else if(score2 > score1){
+
+        text =
+        "🏆 Player 2 Wins";
+
+    }else{
+
+        text =
+        "🤝 Draw Match";
+    }
+
+    document.getElementById(
+        "winner"
+    ).innerHTML = text;
+
+    document.getElementById(
+        "restartBtn"
+    ).style.display = "inline-block";
+}
+
+function restartGame(){
+
+    score1 = 0;
+    score2 = 0;
+
+    timeLeft = 30;
+
+    gameRunning = true;
+
+    document.getElementById(
+        "score1"
+    ).innerHTML = 0;
+
+    document.getElementById(
+        "score2"
+    ).innerHTML = 0;
+
+    document.getElementById(
+        "winner"
+    ).innerHTML = "";
+
+    document.getElementById(
+        "restartBtn"
+    ).style.display = "none";
+
+    timerText.innerHTML = timeLeft;
+
+    timer = setInterval(updateTimer,1000);
+}
+
+</script>
+
+</body>
+</html>
